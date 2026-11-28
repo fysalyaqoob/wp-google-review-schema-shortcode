@@ -2,7 +2,7 @@
 /**
  * Fired when the plugin is uninstalled.
  *
- * @package wp-google-review-schema-shortcode
+ * @package review-schema-shortcode-for-google-places
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {

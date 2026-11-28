@@ -2,7 +2,7 @@
 /**
  * Shortcode handler and JSON-LD output for Review Schema Shortcode for Google Places.
  *
- * @package wp-google-review-schema-shortcode
+ * @package review-schema-shortcode-for-google-places
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

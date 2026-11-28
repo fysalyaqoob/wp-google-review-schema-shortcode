@@ -4,7 +4,7 @@ Tags: schema, json-ld, google reviews, localbusiness, structured data
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,12 +56,7 @@ No. Uninstalling the plugin runs `uninstall.php` and deletes all `grss_place_*` 
 
 == Changelog ==
 
-= 1.1.0 =
-* Added 12-hour transient caching (configurable via `cache_hours`) to prevent live API calls on every page load.
-* Removed hardcoded image, category, currency, and description defaults; added dynamic Custom Logo / Site Icon fallback and shortcode attributes (`image`, `app_category`, `price`, `currency`, `screenshot`, `min_rating`).
-* Fixed address override precedence and street number/route assembly.
-* Hardened JSON-LD encoding (`JSON_HEX_TAG` flags, `wp_strip_all_tags()` instead of `esc_html()` inside JSON) and added `ABSPATH` guards and `uninstall.php`.
-* Added WordPress.org `readme.txt` with Google Places API external service disclosure.
-
 = 1.0.0 =
-* Initial release.
+* Initial public WordPress.org release of Review Schema Shortcode for Google Places.
+* Outputs cached LocalBusiness, PostalAddress, AggregateRating, Review, and optional WebApplication JSON-LD schema.
+* Built-in 12-hour transient caching (configurable via `cache_hours`) and clean uninstall via `uninstall.php`.
