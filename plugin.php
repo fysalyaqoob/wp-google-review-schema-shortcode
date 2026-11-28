@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Review Schema Shortcode for Google Places
- * Plugin URI:  https://www.fysalyaqoob.com/
+ * Plugin URI:  https://github.com/fysalyaqoob/wp-google-review-schema-shortcode
  * Description: Lightweight shortcode that outputs cached LocalBusiness and optional WebApplication JSON-LD schema from the Google Places API.
  * Version:     1.0.0
  * Author:      Faisal Yaqoob
