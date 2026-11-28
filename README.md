@@ -1,84 +1,77 @@
-# Google Review Schema Shortcode for WordPress
+# Review Schema Shortcode for Google Places
+by Faisal Yaqoob — [fysalyaqoob.com](https://www.fysalyaqoob.com/)
 
-A lightweight and dynamic WordPress shortcode plugin that generates structured data using the Google Places API. Perfect for enhancing your SEO with up-to-date reviews and star ratings in the SERPs.
-
----
-
-## 🚀 Features
-
-- ✅ Shortcode to dynamically generate `LocalBusiness` schema with real Google reviews
-- ✅ Optional `WebApplication` schema output for your online service
-- ✅ Automatically fetches rating, review count, and address from Google Places API
-- ✅ Outputs structured data in valid JSON-LD format in the page footer
-- ✅ Supports customizable overrides via shortcode attributes
+A lightweight WordPress shortcode plugin that outputs cached `LocalBusiness` and optional `WebApplication` JSON-LD structured data using the Google Places API, with zero front-end CSS or JavaScript.
 
 ---
 
-## 🔧 Usage
+## Features
+
+- Outputs valid `LocalBusiness`, `PostalAddress`, `AggregateRating`, and `Review` JSON-LD in `wp_footer`
+- Built-in transient caching (12 hours by default, configurable via `cache_hours`) so page loads stay fast
+- Optional `WebApplication` schema output with customizable category, price, currency, and screenshot
+- Automatic fallback to your theme's Custom Logo or Site Icon when `image` is omitted
+- Clean shortcode attribute overrides for name, description, phone, image, and address fields
+- Clean uninstall via `uninstall.php`
+
+---
+
+## Setup
+
+Add your Google Places API key to `wp-config.php`:
+
+```php
+define( 'GOOGLE_PLACES_API_KEY', 'your-google-api-key-here' );
+```
+
+---
+
+## Usage
 
 ### Basic Usage
 
-```
+```text
 [google_review_schema place_id="YOUR_GOOGLE_PLACE_ID"]
 ```
 
-### With WebApplication Schema
+### With Optional WebApplication Schema & Overrides
 
+```text
+[google_review_schema place_id="YOUR_GOOGLE_PLACE_ID" image="https://example.com/logo.png" cache_hours="24" webapp="true" app_category="BusinessApplication" price="0" currency="USD"]
 ```
-[google_review_schema place_id="YOUR_GOOGLE_PLACE_ID" webapp="true"]
-```
 
-### Optional Attributes
+### Shortcode Attributes
 
-| Attribute   | Required? | Description                          |
-|-------------|-----------|--------------------------------------|
-| `place_id`  | ✅ Yes    | Google Place ID for the location     |
-| `webapp`    | ❌ No     | Set to `true` to include WebApplication schema |
-| `name`      | ❌ No     | Override business name               |
-| `description`| ❌ No    | Custom description for schemas       |
-| `phone`     | ❌ No     | Override phone number                |
-| `street`    | ❌ No     | Street address override              |
-| `locality`  | ❌ No     | City override                        |
-| `region`    | ❌ No     | Province/state override              |
-| `postal`    | ❌ No     | Postal/ZIP code                      |
-| `country`   | ❌ No     | Country code (e.g., CA, US)          |
+| Attribute | Required | Default | Description |
+| :--- | :---: | :--- | :--- |
+| `place_id` | Yes | `""` | Google Place ID for the business location |
+| `name` | No | API value | Override business name |
+| `description` | No | `""` | Custom description for schema output |
+| `phone` | No | API value | Override telephone number |
+| `image` | No | Custom Logo / Site Icon | Business image URL |
+| `street` | No | API value | Street address override |
+| `locality` | No | API value | City override |
+| `region` | No | API value | State/province override |
+| `postal` | No | API value | Postal/ZIP code override |
+| `country` | No | API value | Country code override (e.g., `US`, `CA`, `GB`) |
+| `min_rating` | No | `1` | Minimum star rating (`1`–`5`) for included reviews |
+| `cache_hours` | No | `12` | Transient cache duration in hours (`0`–`168`) |
+| `webapp` | No | `false` | Set to `true` to also output `WebApplication` schema |
+| `app_category` | No | `BusinessApplication` | Schema.org `applicationCategory` for `WebApplication` |
+| `price` | No | `0` | Offer price for `WebApplication` |
+| `currency` | No | `USD` | ISO 4217 currency code for `WebApplication` |
+| `screenshot` | No | `""` | Screenshot URL for `WebApplication` |
 
 ---
 
-## 🧪 Validation
+## Validation
 
-You can test the structured data using:
+Test the rendered JSON-LD with:
 - [Google Rich Results Test](https://search.google.com/test/rich-results)
 - [Schema.org Validator](https://validator.schema.org/)
 
 ---
 
-## 🔐 API Key Setup
+## License
 
-Add the following line to your `wp-config.php`:
-
-```php
-define('GOOGLE_PLACES_API_KEY', 'your-google-api-key-here');
-```
-
-> ⚠️ Do not hardcode your API key in the plugin for security reasons.
-
----
-
-## 📁 Folder Structure
-
-```
-wp-google-review-schema-shortcode/
-├── plugin.php
-├── LICENSE
-├── readme.md
-├── includes/
-│   └── shortcode-handler.php
-├── assets/
-```
-
----
-
-## 📄 License
-
-Licensed under the GPLv2 or later. See `LICENSE` file for details.
+Licensed under the GPLv2 or later. See [LICENSE](LICENSE) for details.

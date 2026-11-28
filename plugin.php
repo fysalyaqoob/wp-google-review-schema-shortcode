@@ -1,13 +1,26 @@
 <?php
 /**
- * Plugin Name: Google Review Schema Shortcode
- * Description: Adds a shortcode to generate dynamic LocalBusiness and WebApplication schema using Google Places API.
- * Version: 1.0.0
- * Author: fysalyaqoob
- * License: GPL2+
+ * Plugin Name: Review Schema Shortcode for Google Places
+ * Plugin URI:  https://www.fysalyaqoob.com/
+ * Description: Lightweight shortcode that outputs cached LocalBusiness and optional WebApplication JSON-LD schema from the Google Places API.
+ * Version:     1.1.0
+ * Author:      Faisal Yaqoob
+ * Author URI:  https://www.fysalyaqoob.com/
+ * License:     GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: wp-google-review-schema-shortcode
+ * Requires at least: 5.8
+ * Tested up to: 6.7
+ * Requires PHP: 7.4
  */
 
-defined('ABSPATH') or die('No script kiddies please!');
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-require_once plugin_dir_path(__FILE__) . 'includes/shortcode-handler.php';
+define( 'GRSS_VERSION', '1.1.0' );
+define( 'GRSS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+
+require_once GRSS_PLUGIN_DIR . 'includes/shortcode-handler.php';
+
+GRSS_Shortcode::init();
