@@ -1,7 +1,9 @@
 # Review Schema Shortcode for Google Places
 by Faisal Yaqoob — [fysalyaqoob.com](https://www.fysalyaqoob.com/)
 
-A lightweight WordPress shortcode plugin that outputs cached `LocalBusiness` and optional `WebApplication` JSON-LD structured data using the Google Places API, with zero front-end CSS or JavaScript.
+A lightweight WordPress shortcode plugin that adds Google reviews schema to your site. It pulls your rating, review count, and reviews from the Google Places API and outputs cached `LocalBusiness` and optional `WebApplication` JSON-LD structured data, so your business can show star ratings in search results. No front-end CSS or JavaScript.
+
+![Review Schema Shortcode output](assets/screenshot.png)
 
 ---
 
@@ -64,11 +66,51 @@ define( 'GOOGLE_PLACES_API_KEY', 'your-google-api-key-here' );
 
 ---
 
+## Example output
+
+The shortcode prints nothing where you place it. It adds a JSON-LD block to the page footer. With a Place ID configured, the `LocalBusiness` block looks like this (values are illustrative):
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Example Business",
+  "url": "https://example.com/contact/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "123 Main St",
+    "addressLocality": "Austin",
+    "addressRegion": "TX",
+    "postalCode": "78701",
+    "addressCountry": "US"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 4.8,
+    "bestRating": 5,
+    "worstRating": 1,
+    "reviewCount": 127
+  }
+}
+```
+
+Real output also includes a `review` array built from the reviews Google returns.
+
+---
+
 ## Validation
 
 Test the rendered JSON-LD with:
 - [Google Rich Results Test](https://search.google.com/test/rich-results)
 - [Schema.org Validator](https://validator.schema.org/)
+
+---
+
+## Support and contributing
+
+- **Questions and bug reports:** [open an issue](https://github.com/fysalyaqoob/wp-google-review-schema-shortcode/issues). Include the shortcode you used and your WordPress and PHP versions.
+- **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md). Pull requests are welcome; please run `php -l` on changed files first.
+- **Custom WordPress and schema work:** [fysalyaqoob.com](https://www.fysalyaqoob.com/)
 
 ---
 
