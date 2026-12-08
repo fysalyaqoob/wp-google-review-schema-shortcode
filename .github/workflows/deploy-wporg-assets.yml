@@ -19,7 +19,7 @@ jobs:
       - name: WordPress Plugin Asset Update
         uses: 10up/action-wordpress-plugin-asset-update@stable
         env:
-          SLUG: review-schema-shortcode-for-google-places
+          SLUG: schemapull-review-schema-shortcode-for-google-places
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           ASSETS_DIR: .wordpress-org

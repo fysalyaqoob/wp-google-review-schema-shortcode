@@ -1,15 +1,15 @@
 <?php
 /**
- * Shortcode handler and JSON-LD output for Review Schema Shortcode for Google Places.
+ * Shortcode handler and JSON-LD output for SchemaPull – Review Schema Shortcode for Google Places.
  *
- * @package review-schema-shortcode-for-google-places
+ * @package schemapull-review-schema-shortcode-for-google-places
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class GRSS_Shortcode {
+class SchemaPull_Shortcode {
 
 	/**
 	 * Queued JSON-LD payloads to output in wp_footer.
@@ -22,12 +22,12 @@ class GRSS_Shortcode {
 	 * Register hooks.
 	 */
 	public static function init(): void {
-		add_shortcode( 'google_review_schema', [ __CLASS__, 'render_shortcode' ] );
+		add_shortcode( 'schemapull', [ __CLASS__, 'render_shortcode' ] );
 		add_action( 'wp_footer', [ __CLASS__, 'output_schema_blocks' ], 100 );
 	}
 
 	/**
-	 * Process the [google_review_schema] shortcode and queue JSON-LD output.
+	 * Process the [schemapull] shortcode and queue JSON-LD output.
 	 *
 	 * @param array<string,mixed>|string $atts Raw shortcode attributes.
 	 * @return string Empty string (schema is emitted in wp_footer).
@@ -54,16 +54,11 @@ class GRSS_Shortcode {
 				'screenshot'   => '',
 			],
 			is_array( $atts ) ? $atts : [],
-			'google_review_schema'
+			'schemapull'
 		);
 
 		$place_id = sanitize_text_field( (string) $atts['place_id'] );
-		$api_key  = '';
-		if ( defined( 'GRSS_GOOGLE_PLACES_API_KEY' ) ) {
-			$api_key = trim( (string) GRSS_GOOGLE_PLACES_API_KEY );
-		} elseif ( defined( 'GOOGLE_PLACES_API_KEY' ) ) {
-			$api_key = trim( (string) GOOGLE_PLACES_API_KEY );
-		}
+		$api_key  = defined( 'SCHEMAPULL_PLACES_API_KEY' ) ? trim( (string) SCHEMAPULL_PLACES_API_KEY ) : '';
 
 		if ( '' === $place_id || '' === $api_key ) {
 			return '';
@@ -278,7 +273,7 @@ class GRSS_Shortcode {
 	 * @return array<string,mixed>|null
 	 */
 	private static function fetch_place_details( string $place_id, string $api_key, int $cache_hours ): ?array {
-		$transient_key = 'grss_place_' . md5( $place_id );
+		$transient_key = 'schemapull_place_' . md5( $place_id );
 
 		if ( $cache_hours > 0 ) {
 			$cached = get_transient( $transient_key );

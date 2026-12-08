@@ -29,7 +29,7 @@ jobs:
           echo "DEPLOY_VERSION=${VERSION}" >> "$GITHUB_ENV"
 
           STABLE_TAG=$(grep -i '^Stable tag:' readme.txt | head -n1 | sed 's/^[Ss]table [Tt]ag:[[:space:]]*//' | tr -d '\r')
-          HEADER_VER=$(grep -i '^\s*\*\s*Version:' review-schema-shortcode-for-google-places.php | head -n1 | sed 's/.*Version:[[:space:]]*//' | tr -d '\r')
+          HEADER_VER=$(grep -i '^\s*\*\s*Version:' schemapull-review-schema-shortcode-for-google-places.php | head -n1 | sed 's/.*Version:[[:space:]]*//' | tr -d '\r')
 
           echo "Deploying version: ${VERSION}"
           echo "readme.txt Stable tag: ${STABLE_TAG}"
@@ -43,7 +43,7 @@ jobs:
       - name: WordPress Plugin Deploy
         uses: 10up/action-wordpress-plugin-deploy@stable
         env:
-          SLUG: review-schema-shortcode-for-google-places
+          SLUG: schemapull-review-schema-shortcode-for-google-places
           VERSION: ${{ env.DEPLOY_VERSION }}
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}

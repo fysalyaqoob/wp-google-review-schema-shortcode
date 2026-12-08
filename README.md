@@ -1,4 +1,4 @@
-# Review Schema Shortcode for Google Places
+# SchemaPull – Review Schema Shortcode for Google Places
 by Faisal Yaqoob — [fysalyaqoob.com](https://www.fysalyaqoob.com/)
 
 A lightweight WordPress shortcode plugin that adds Google reviews schema to your site. It pulls your rating, review count, and reviews from the Google Places API and outputs cached `LocalBusiness` and optional `WebApplication` JSON-LD structured data, so your business can show star ratings in search results. No front-end CSS or JavaScript.
@@ -23,7 +23,7 @@ A lightweight WordPress shortcode plugin that adds Google reviews schema to your
 Add your Google Places API key to `wp-config.php`:
 
 ```php
-define( 'GOOGLE_PLACES_API_KEY', 'your-google-api-key-here' );
+define( 'SCHEMAPULL_PLACES_API_KEY', 'your-google-api-key-here' );
 ```
 
 ---
@@ -33,13 +33,13 @@ define( 'GOOGLE_PLACES_API_KEY', 'your-google-api-key-here' );
 ### Basic Usage
 
 ```text
-[google_review_schema place_id="YOUR_GOOGLE_PLACE_ID"]
+[schemapull place_id="YOUR_GOOGLE_PLACE_ID"]
 ```
 
 ### With Optional WebApplication Schema & Overrides
 
 ```text
-[google_review_schema place_id="YOUR_GOOGLE_PLACE_ID" image="https://example.com/logo.png" cache_hours="24" webapp="true" app_category="BusinessApplication" price="0" currency="USD"]
+[schemapull place_id="YOUR_GOOGLE_PLACE_ID" image="https://example.com/logo.png" cache_hours="24" webapp="true" app_category="BusinessApplication" price="0" currency="USD"]
 ```
 
 ### Shortcode Attributes

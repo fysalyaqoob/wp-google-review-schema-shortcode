@@ -21,7 +21,7 @@ jobs:
 
       - name: Create plugin zip
         run: |
-          mkdir -p /tmp/review-schema-shortcode-for-google-places
+          mkdir -p /tmp/schemapull-review-schema-shortcode-for-google-places
           rsync -av --exclude='.git' \
             --exclude='.github' \
             --exclude='.gitignore' \
@@ -38,26 +38,26 @@ jobs:
             --exclude='CODE_OF_CONDUCT.md' \
             --exclude='CONTRIBUTING.md' \
             --exclude='README.md' \
-            ./ /tmp/review-schema-shortcode-for-google-places/review-schema-shortcode-for-google-places/
-          cd /tmp/review-schema-shortcode-for-google-places
-          zip -r review-schema-shortcode-for-google-places.zip review-schema-shortcode-for-google-places/
-          mv review-schema-shortcode-for-google-places.zip $GITHUB_WORKSPACE/
+            ./ /tmp/schemapull-review-schema-shortcode-for-google-places/schemapull-review-schema-shortcode-for-google-places/
+          cd /tmp/schemapull-review-schema-shortcode-for-google-places
+          zip -r schemapull-review-schema-shortcode-for-google-places.zip schemapull-review-schema-shortcode-for-google-places/
+          mv schemapull-review-schema-shortcode-for-google-places.zip $GITHUB_WORKSPACE/
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: Review Schema Shortcode for Google Places v${{ steps.version.outputs.version }}
+          name: SchemaPull – Review Schema Shortcode for Google Places v${{ steps.version.outputs.version }}
           body: |
-            ## Review Schema Shortcode for Google Places v${{ steps.version.outputs.version }}
+            ## SchemaPull – Review Schema Shortcode for Google Places v${{ steps.version.outputs.version }}
 
             Lightweight WordPress shortcode that outputs cached `LocalBusiness` and optional `WebApplication` JSON-LD schema from the Google Places API.
 
             ### Installation
-            1. Download `review-schema-shortcode-for-google-places.zip` below
+            1. Download `schemapull-review-schema-shortcode-for-google-places.zip` below
             2. Upload via Plugins > Add New > Upload Plugin
-            3. Define `GRSS_GOOGLE_PLACES_API_KEY` in `wp-config.php`
-            4. Add `[google_review_schema place_id="YOUR_PLACE_ID"]` to any page
+            3. Define `SCHEMAPULL_PLACES_API_KEY` in `wp-config.php`
+            4. Add `[schemapull place_id="YOUR_PLACE_ID"]` to any page
 
             ### Links
             - [Documentation](https://github.com/fysalyaqoob/wp-google-review-schema-shortcode#readme)
@@ -65,5 +65,5 @@ jobs:
             - [Author](https://www.fysalyaqoob.com/)
 
             **Full Changelog:** https://github.com/fysalyaqoob/wp-google-review-schema-shortcode/commits/main
-          files: review-schema-shortcode-for-google-places.zip
+          files: schemapull-review-schema-shortcode-for-google-places.zip
           make_latest: true
