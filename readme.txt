@@ -26,7 +26,7 @@ Built by [Faisal Yaqoob](https://www.fysalyaqoob.com/), it adds zero front-end C
 
 = External Services =
 
-This plugin connects to the **Google Maps Platform Places Details API** (`https://maps.googleapis.com/maps/api/place/details/json`) when a page containing the `[google_review_schema]` shortcode is rendered and no valid cached transient exists. It sends only the configured Google Place ID and your own `GOOGLE_PLACES_API_KEY` defined in `wp-config.php`.
+This plugin connects to the **Google Maps Platform Places Details API** (`https://maps.googleapis.com/maps/api/place/details/json`) when a page containing the `[google_review_schema]` shortcode is rendered and no valid cached transient exists. It sends only the configured Google Place ID and your own `GRSS_GOOGLE_PLACES_API_KEY` defined in `wp-config.php`.
 
 * Google Maps Platform Terms of Service: https://cloud.google.com/maps-platform/terms
 * Google Privacy Policy: https://policies.google.com/privacy
@@ -36,7 +36,7 @@ This plugin connects to the **Google Maps Platform Places Details API** (`https:
 1. Upload the plugin folder to `/wp-content/plugins/` or install it from the WordPress Plugins screen.
 2. Activate the plugin through the **Plugins** screen in WordPress.
 3. Add your Google Places API key to `wp-config.php`:
-   `define( 'GOOGLE_PLACES_API_KEY', 'your-google-api-key-here' );`
+   `define( 'GRSS_GOOGLE_PLACES_API_KEY', 'your-google-api-key-here' );`
 4. Place the shortcode on any page or post:
    `[google_review_schema place_id="YOUR_GOOGLE_PLACE_ID"]`
 

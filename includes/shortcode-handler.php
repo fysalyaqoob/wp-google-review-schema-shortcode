@@ -58,7 +58,12 @@ class GRSS_Shortcode {
 		);
 
 		$place_id = sanitize_text_field( (string) $atts['place_id'] );
-		$api_key  = defined( 'GOOGLE_PLACES_API_KEY' ) ? trim( (string) GOOGLE_PLACES_API_KEY ) : '';
+		$api_key  = '';
+		if ( defined( 'GRSS_GOOGLE_PLACES_API_KEY' ) ) {
+			$api_key = trim( (string) GRSS_GOOGLE_PLACES_API_KEY );
+		} elseif ( defined( 'GOOGLE_PLACES_API_KEY' ) ) {
+			$api_key = trim( (string) GOOGLE_PLACES_API_KEY );
+		}
 
 		if ( '' === $place_id || '' === $api_key ) {
 			return '';
@@ -256,8 +261,12 @@ class GRSS_Shortcode {
 		}
 
 		foreach ( self::$schema_blocks as $json ) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safely JSON-encoded with hex flags for script tag context.
-			echo '<script type="application/ld+json">' . $json . "</script>\n";
+			wp_print_inline_script_tag(
+				$json,
+				[
+					'type' => 'application/ld+json',
+				]
+			);
 		}
 
 		self::$schema_blocks = [];

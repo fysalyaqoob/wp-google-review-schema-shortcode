@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d111a"/>
+      <stop offset="100%" stop-color="#090a0f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#10b981" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#090a0f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="starGrad" gradientUnits="userSpaceOnUse" x1="88" y1="84" x2="168" y2="174">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="44" fill="url(#bg)"/>
+  <rect width="256" height="256" rx="44" fill="url(#glow)"/>
+  <rect x="4" y="4" width="248" height="248" rx="40" fill="none" stroke="#1e293b" stroke-width="4"/>
+
+  <circle cx="36" cy="36" r="4" fill="#334155"/>
+  <circle cx="220" cy="36" r="4" fill="#334155"/>
+  <circle cx="36" cy="220" r="4" fill="#334155"/>
+  <circle cx="220" cy="220" r="4" fill="#334155"/>
+
+  <!-- Left JSON brace { -->
+  <path d="M80 68 C64 68, 58 76, 58 92 L58 110 C58 120, 52 126, 42 128 C52 130, 58 136, 58 146 L58 164 C58 180, 64 188, 80 188"
+        fill="none" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right JSON brace } -->
+  <path d="M176 68 C192 68, 198 76, 198 92 L198 110 C198 120, 204 126, 214 128 C204 130, 198 136, 198 146 L198 164 C198 180, 192 188, 176 188"
+        fill="none" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Center 5-point review star -->
+  <path d="M128 84 L140.5 110.5 L169.5 114.2 L148.2 134.2 L153.6 163 L128 149 L102.4 163 L107.8 134.2 L86.5 114.2 L115.5 110.5 Z"
+        fill="url(#starGrad)" stroke="#fbbf24" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Clean JSON-LD accent bar -->
+  <path d="M96 196 L160 196" fill="none" stroke="#34d399" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+</svg>

@@ -25,6 +25,8 @@ jobs:
           rsync -av --exclude='.git' \
             --exclude='.github' \
             --exclude='.gitignore' \
+            --exclude='.distignore' \
+            --exclude='.wordpress-org' \
             --exclude='.DS_Store' \
             --exclude='Thumbs.db' \
             --exclude='*.log' \
@@ -32,6 +34,10 @@ jobs:
             --exclude='node_modules' \
             --exclude='vendor' \
             --exclude='.env' \
+            --exclude='assets/screenshot.png' \
+            --exclude='CODE_OF_CONDUCT.md' \
+            --exclude='CONTRIBUTING.md' \
+            --exclude='README.md' \
             ./ /tmp/review-schema-shortcode-for-google-places/review-schema-shortcode-for-google-places/
           cd /tmp/review-schema-shortcode-for-google-places
           zip -r review-schema-shortcode-for-google-places.zip review-schema-shortcode-for-google-places/
@@ -50,7 +56,7 @@ jobs:
             ### Installation
             1. Download `review-schema-shortcode-for-google-places.zip` below
             2. Upload via Plugins > Add New > Upload Plugin
-            3. Define `GOOGLE_PLACES_API_KEY` in `wp-config.php`
+            3. Define `GRSS_GOOGLE_PLACES_API_KEY` in `wp-config.php`
             4. Add `[google_review_schema place_id="YOUR_PLACE_ID"]` to any page
 
             ### Links
